@@ -1,0 +1,283 @@
+:root{
+  --bg1:#ffe6f0;
+  --bg2:#fff4e6;
+  --accent:#ff5c8a;
+  --cake1:#ff7b8a;
+  --cake2:#ffb3c6;
+  --cake3:#ffdce6;
+  --icing:#ffffff;
+  --candle:#ffeb3b;
+  --shadow:rgba(0,0,0,0.18);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body,#confetti{height:100%}
+body{
+  font-family: Inter, system-ui, Arial, sans-serif;
+  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+  color:#333;
+}
+
+.page{
+  width:100%;
+  max-width:980px;
+  text-align:center;
+}
+
+header h1{
+  font-size:3rem;
+  color:var(--accent);
+  text-shadow:0 6px 18px rgba(255,92,138,0.15);
+  animation: pop 2s ease-in-out infinite;
+}
+header .sub{margin-top:8px;color:#7a4b5d;opacity:.9}
+
+/* Stage layout */
+.stage{
+  /* changed to stack cake and cards vertically and center them */
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+  align-items:center;
+  justify-content:center;
+  margin:28px 0;
+  flex-wrap:nowrap;
+}
+
+/* Cake (updated design: rounded multi-tier cake with glossy icing, sprinkles and striped candles) */
+.cake{
+  position:relative;
+  width:360px;
+  height:260px;
+  transform-origin:center;
+  animation: float 4s ease-in-out infinite;
+  filter:drop-shadow(0 18px 30px rgba(0,0,0,0.18));
+  border-radius:18px;
+  background:transparent;
+}
+
+/* plate */
+.plate{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:-26px;
+  width:420px;
+  height:28px;
+  border-radius:50%;
+  background:linear-gradient(90deg,#f2f2f2,#ffffff 50%,#ececec);
+  box-shadow:0 10px 30px rgba(0,0,0,0.12);
+}
+
+/* cake tiers (rounded pill shapes) */
+.layer{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  width:320px;
+  border-radius:24px;
+  box-shadow:inset -10px 8px rgba(0,0,0,0.06);
+  overflow:visible;
+}
+
+/* bottom tier */
+.layer-bottom{
+  bottom:12px;
+  height:90px;
+  background:linear-gradient(180deg,#ffb9c9,#ff7b96);
+  border:6px solid rgba(255,255,255,0.06);
+}
+
+/* middle tier */
+.layer-middle{
+  bottom:92px;
+  height:64px;
+  width:300px;
+  background:linear-gradient(180deg,#ffd9ee,#ffb3d6);
+  border:5px solid rgba(255,255,255,0.06);
+  border-radius:20px;
+}
+
+/* top tier */
+.layer-top{
+  bottom:154px;
+  height:46px;
+  width:260px;
+  background:linear-gradient(180deg,#ffeef8,#ffd6ec);
+  border:4px solid rgba(255,255,255,0.06);
+  border-radius:20px;
+  /* sprinkles using layered radial-gradients */
+  background-image:
+    radial-gradient(circle at 18% 30%, #ffde59 6px, transparent 7px),
+    radial-gradient(circle at 38% 20%, #6bd3ff 6px, transparent 7px),
+    radial-gradient(circle at 62% 28%, #ff6b6b 6px, transparent 7px),
+    radial-gradient(circle at 78% 18%, #c06bff 6px, transparent 7px),
+    linear-gradient(180deg,#ffeef8,#ffd6ec);
+  background-blend-mode:normal;
+}
+
+/* glossy icing edge */
+.icing{
+  position:absolute;
+  bottom:170px;
+  left:50%;
+  transform:translateX(-50%);
+  width:300px;
+  height:34px;
+  border-radius:18px;
+  background:linear-gradient(180deg,#ffffff 0%, #fff8fb 60%);
+  box-shadow:0 -6px 18px rgba(255,255,255,0.6) inset;
+}
+
+/* animated drips (subtle) */
+.drip{
+  position:absolute;
+  bottom:150px;
+  width:18px;
+  height:28px;
+  border-radius:0 0 16px 16px;
+  background:linear-gradient(180deg,#ffffff,#fff6f9);
+  opacity:0.95;
+  animation: dripMove 2600ms ease-in-out infinite;
+}
+.drip1{left:110px; animation-delay:0ms}
+.drip2{left:150px; animation-delay:220ms}
+.drip3{left:200px; animation-delay:120ms}
+@keyframes dripMove{
+  0%{transform:translateY(0) scaleY(1)}
+  50%{transform:translateY(4px) scaleY(1.02)}
+  100%{transform:translateY(0) scaleY(1)}
+}
+
+/* candles redesigned: striped, rounded, little glow */
+.candle{
+  position:absolute;
+  bottom:182px;
+  width:20px;
+  height:56px;
+  border-radius:8px;
+  background:repeating-linear-gradient(180deg, #fff06a 0 6px, #ffeb3b 6px 12px);
+  box-shadow:0 6px 16px rgba(0,0,0,0.12), inset 0 -6px 8px rgba(0,0,0,0.06);
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  transform-origin:center bottom;
+}
+.c1{left:130px}
+.c2{left:210px}
+
+/* wick & flame */
+.wick{position:absolute;top:8px;width:3px;height:10px;background:#3b2424;border-radius:2px}
+.flame{
+  position:absolute;
+  top:-22px;
+  left:50%;
+  transform:translateX(-50%);
+  width:16px;
+  height:28px;
+  background: radial-gradient(circle at 40% 30%, #fff2b8 8%, #ffd24d 18%, #ff7a00 60%);
+  border-radius:50% 50% 40% 40%/60% 60% 40% 40%;
+  filter:drop-shadow(0 10px 14px rgba(255,140,0,0.12));
+  animation:flicker 900ms infinite;
+}
+
+/* extinguished state */
+.candle.extinguished .flame{opacity:0;transform:scale(.6);transition:opacity .6s,transform .6s}
+.candle.extinguished .wick{background:#2a1f1f}
+
+/* subtle additional sparkle on top tier */
+.layer-top::after{
+  content:'';
+  position:absolute;
+  left:10px;
+  top:6px;
+  width:6px;
+  height:6px;
+  background:rgba(255,255,255,0.9);
+  border-radius:50%;
+  filter:blur(.6px);
+  opacity:0.8;
+}
+
+/* Confetti container */
+#confetti{pointer-events:none;position:fixed;inset:0;z-index:30}
+
+/* controls */
+footer{margin-top:18px}
+button{background:var(--accent);color:#fff;border:none;padding:10px 18px;border-radius:10px;cursor:pointer;box-shadow:0 8px 20px rgba(255,92,138,.18)}
+button:active{transform:translateY(1px)}
+
+/* Animations */
+@keyframes flicker{
+  0%{transform:translateY(0) scale(1);opacity:1}
+  50%{transform:translateY(-2px) scale(.95);opacity:.85}
+  100%{transform:translateY(0) scale(1);opacity:1}
+}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+
+/* responsive */
+@media (max-width:720px){
+  .stage{flex-direction:column}
+  .cake{width:300px;height:220px}
+  .layer{width:260px}
+  .layer-middle{width:240px}
+  .layer-top{width:210px}
+  .plate{width:340px}
+  .cards{flex-direction:column}
+}
+
+/* card clickable styling */
+.card{cursor:pointer;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,0,0,0.08)}
+
+/* modal styles */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:9999}
+.modal.open{display:flex}
+.modal-backdrop{position:fixed;inset:0;background:rgba(12,12,12,0.45);backdrop-filter:blur(2px)}
+.modal-content{
+  position:relative;
+  background:linear-gradient(180deg,#fff,#fff7fb);
+  border-radius:16px;
+  padding:22px 26px 28px;
+  width:560px;           /* increased width */
+  max-width:96%;
+  box-shadow:0 24px 60px rgba(0,0,0,0.22);
+  text-align:center;
+  z-index:2;
+}
+.modal-close{
+  position:absolute;right:10px;top:8px;border:0;background:transparent;font-size:24px;cursor:pointer;color:#6b2a3b;
+}
+.modal-img{
+  width:220px;           /* larger image */
+  height:220px;
+  border-radius:16px;
+  object-fit:cover;
+  margin:8px auto 14px;
+  display:block;
+  border:6px solid rgba(255,92,138,0.08);
+}
+.modal-title{
+  margin:8px 0 6px;
+  color:var(--accent);
+  font-size:1.6rem;      /* larger title */
+}
+.modal-msg{
+  color:#6b2a3b;
+  font-size:1.05rem;     /* slightly bigger message */
+  margin-top:8px;
+  line-height:1.5;
+}
+
+/* keep it usable on small screens */
+@media (max-width:420px){
+  .modal-content{padding:12px 14px;width:92%}
+  .modal-img{width:120px;height:120px;border-radius:12px}
+  .modal-title{font-size:1.15rem}
+  .modal-msg{font-size:0.98rem}
+}

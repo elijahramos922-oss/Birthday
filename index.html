@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Happy Birthday — Oct 13 & Oct 24</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="page">
+        <header>
+            <h1>Happy Birthday!</h1>
+            <p class="sub">Celebrating two special days — October 13 &amp; October 24</p>
+        </header>
+
+        <main class="stage">
+            <div class="cake" id="cake">
+                <div class="plate"></div>
+
+                <div class="layer layer-bottom"></div>
+                <div class="layer layer-middle"></div>
+                <div class="layer layer-top"></div>
+
+                <div class="icing"></div>
+                <div class="drip drip1"></div>
+                <div class="drip drip2"></div>
+                <div class="drip drip3"></div>
+
+                <!-- two candles for two people -->
+                <div class="candle c1">
+                    <div class="wick"></div>
+                    <div class="flame"></div>
+                </div>
+                <div class="candle c2">
+                    <div class="wick"></div>
+                    <div class="flame"></div>
+                </div>
+            </div>
+
+            <!-- cards are placed under the cake -->
+            <section class="cards">
+                <div class="card"
+                     data-name="Jasselle Peralta"
+                     data-message="Happy Birthday, Jasselle! Wishing you joy and love."
+                     data-image="f1282176.png">
+                    <h2>October 13</h2>
+                    <p class="name">— Jasselle Peralta —</p>
+                </div>
+
+                <div class="card"
+                     data-name="Kristine Irish Fabia"
+                     data-message="Happy Birthday, Kristine! Have a beautiful day."
+                     data-image="f1045696.png">
+                    <h2>October 24</h2>
+                    <p class="name">— Kristine Irish Fabia —</p>
+                </div>
+            </section>
+        </main>
+
+        <div id="confetti"></div>
+
+        <!-- Modal popup for each date -->
+        <div id="modal" class="modal" aria-hidden="true">
+            <div class="modal-backdrop" id="modalBackdrop"></div>
+            <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+                <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+                <img id="modalImg" class="modal-img" alt="portrait">
+                <h3 id="modalTitle" class="modal-title"></h3>
+                <p id="modalMsg" class="modal-msg"></p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/animation.js" defer></script>
+</body>
+</html>
